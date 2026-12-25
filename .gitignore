@@ -12,3 +12,9 @@ __pycache__/
 *.pcapng
 *.db
 *.sqlite3
+
+# Temporary development backups
+*.backup
+*.pre-*
+*.before-*
+*_backup.py

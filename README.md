@@ -1,71 +1,183 @@
 # EMPIRE SENTINEL AI
 
-**A Defensive Network Security Monitoring and Analysis Prototype**
+**Defensive Network Security Monitoring and Analysis Prototype**
 
-## Overview
+EMPIRE SENTINEL AI is a Python-based cybersecurity project that analyzes network security events collected by Suricata. It provides a dashboard for monitoring alerts, investigating suspicious activity, and reviewing explainable risk assessments.
 
-EMPIRE SENTINEL AI is a Python-based cybersecurity project that analyzes network events collected by Suricata and displays security monitoring information through a Streamlit dashboard.
+## Project Overview
+
+The project reads Suricata EVE JSON logs, processes network events, analyzes security alerts, and presents the results through a Streamlit dashboard.
+
+Its purpose is to demonstrate practical defensive cybersecurity skills, Python development, log analysis, and security monitoring.
 
 ## Features
 
-- Suricata EVE JSON log analysis
-- Network event, alert, and flow counting
-- Suricata rule severity classification
-- Top source and destination IP analysis
-- Automated text security reports
-- Interactive Streamlit dashboard
+### 1. Network Event Monitoring
+- Reads Suricata EVE JSON logs.
+- Processes alert and flow events.
+- Counts and summarizes network activity.
+- Handles missing files, empty logs, and malformed JSON entries.
+
+### 2. Security Alert Analysis
+- Analyzes Suricata alerts.
+- Identifies known alert categories.
+- Provides explanations and supporting evidence.
+- Suggests defensive investigation steps.
+
+### 3. IP Intelligence
+- Classifies IP addresses as PRIVATE, PUBLIC, LOOPBACK, LINK-LOCAL, MULTICAST, RESERVED, INVALID IP, or UNKNOWN.
+- Provides basic IP context without external threat-intelligence lookups.
+
+### 4. Port Intelligence
+- Identifies common network services using port numbers.
+- Provides descriptions for recognized services.
+- Handles invalid and unidentified ports.
+
+### 5. Connection Direction Analysis
+- Estimates whether a connection is INBOUND, OUTBOUND, INTERNAL, EXTERNAL, or INDETERMINATE.
+- Uses IP classifications to estimate direction, not definitive packet-direction evidence.
+
+### 6. Explainable Risk Assessment
+- Calculates a contextual risk score.
+- Assigns INFO, LOW, MEDIUM, or HIGH risk levels.
+- Displays findings explaining which rules contributed to the score.
+- Provides recommendations for further investigation.
+
+**Important:** Risk scores use custom heuristic rules. They are not machine-learning predictions or probabilities that an attack has occurred.
+
+### 7. Streamlit Dashboard
+
+The dashboard displays:
+- Total network events.
+- Total security alerts.
+- Total flow events.
+- Suricata alert severity.
+- AI risk-level distribution.
+- Top source and destination IP addresses.
+- Alert investigation details.
+- IP and port intelligence.
+- Risk scores, findings, and recommendations.
 
 ## Technology Stack
 
 - Python
 - Suricata
+- JSON / EVE JSON
 - Streamlit
-- Linux
-- JSON
+- IP address analysis
+- Python unittest
+
+## Project Structure
+
+```text
+EMPIRE-SENTINEL-AI/
+├── src/
+│   ├── ai_analyst.py
+│   ├── dashboard.py
+│   ├── log_analyzer.py
+│   └── main.py
+├── tests/
+│   ├── test_ai_analyst.py
+│   └── test_log_analyzer.py
+├── data/
+├── reports/
+├── .gitignore
+└── README.md
+```
 
 ## Installation
 
 Clone the repository:
 
-    git clone https://github.com/taymourelsaady-beep/EMPIRE-SENTINEL-AI.git
-    cd EMPIRE-SENTINEL-AI
+```bash
+git clone https://github.com/taymourelsaady-beep/EMPIRE-SENTINEL-AI.git
+cd EMPIRE-SENTINEL-AI
+```
 
 Create a virtual environment:
 
-    python3 -m venv .venv
-    source .venv/bin/activate
-    pip install streamlit
+```bash
+python3 -m venv .venv
+```
 
-Ensure Suricata is installed, running, and generating:
+Activate it:
 
-    /var/log/suricata/eve.json
+```bash
+source .venv/bin/activate
+```
 
-## Running the Project
+Install Streamlit:
 
-Run the log analyzer:
+```bash
+pip install streamlit
+```
 
-    sudo .venv/bin/python src/log_analyzer.py
+## Running the Dashboard
 
-Launch the dashboard locally:
+From the project directory:
 
-    sudo .venv/bin/streamlit run src/dashboard.py --server.address 127.0.0.1
+```bash
+sudo .venv/bin/streamlit run src/dashboard.py --server.address 127.0.0.1
+```
 
-Open http://localhost:8501 in your browser.
+Open:
 
-## Security Notice
+```text
+http://localhost:8501
+```
 
-This project is intended for defensive monitoring in authorized environments.
+The dashboard expects Suricata EVE JSON logs at:
 
-Suricata rule severity does not confirm malicious activity. Alerts require investigation.
+```text
+/var/log/suricata/eve.json
+```
 
-Do not publish raw security logs, reports, packet captures, or sensitive network information.
+## Running the Log Analyzer
+
+```bash
+sudo .venv/bin/python src/log_analyzer.py
+```
+
+## Running Tests
+
+Run the complete test suite:
+
+```bash
+python3 -m unittest discover -s tests -v
+```
+
+Compile-check the project:
+
+```bash
+python3 -m compileall -q src tests
+```
+
+## Current Limitations
+
+- Risk assessment uses custom rule-based logic.
+- No trained machine-learning model is currently implemented.
+- IP classification does not establish whether an address is malicious.
+- Port identification does not confirm that a service is running.
+- Connection direction is estimated from IP classifications.
+- External threat-intelligence integration is not currently implemented.
+
+## Development Roadmap
+
+Future development may include:
+- External threat-intelligence integration.
+- Improved alert correlation.
+- Historical security-event analysis.
+- Advanced anomaly detection.
+- Machine-learning-assisted security analysis.
+- Automated defensive reporting.
+- Improved dashboard investigation workflows.
 
 ## Project Status
 
-Development / Portfolio Prototype.
+**Active Development**
 
-Future development may include automated alert analysis, anomaly detection, threat intelligence enrichment, and response recommendations.
+EMPIRE SENTINEL AI is an evolving defensive cybersecurity prototype. Its current focus is reliable log processing, explainable alert analysis, contextual risk assessment, testing, and dashboard functionality.
 
 ---
 
-Created as part of the AI EMPIRE cybersecurity development journey.
+**Developed as part of the AI EMPIRE initiative.**
